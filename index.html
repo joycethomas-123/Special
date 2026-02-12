@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Valentina ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+/* Main Container */
+.container {
+    padding-top: 100px;
+    position: relative;
+    z-index: 10;
+}
+
+.names {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+    position: relative;
+}
+
+#yesBtn {
+    background-color: #ff2e63;
+    color: white;
+    margin-left: -10%;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: #333;
+    color: white;
+    position: absolute;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    color: #fff;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    color: #333;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    z-index: 100;
+    transition: 0.5s ease;
+}
+
+.popup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.popup h2 {
+    margin-top: 0;
+    color: #ff2e63;
+}
+
+.popup p {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+#bouquet {
+    font-size: 70px;
+    margin: 15px 0;
+}
+
+.closeBtn {
+    background: #ff2e63;
+    color: white;
+    margin-top: 15px;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    display: none;
+    z-index: 50;
+}
+
+.overlay.show {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="names" id="names"></div>
+    <h1>Will you be my forever Valentina? ❤️</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="lovePopup">
+    <h2>My Love ❤️</h2>
+    <div id="bouquet">💐</div>
+    <p id="letter"></p>
+    <button class="closeBtn" onclick="closePopup()">Close 💕</button>
+</div>
+
+<script>
+
+// ✨ CHANGE NAMES HERE
+const yourName = "Ummachi";
+const hisName = "Sennakutte";
+
+document.getElementById("names").innerHTML = yourName + " ❤️ " + hisName;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const popup = document.getElementById("lovePopup");
+const overlay = document.getElementById("overlay");
+const letter = document.getElementById("letter");
+
+// Move No Button
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Yes Button Click
+yesBtn.addEventListener("click", function() {
+
+    letter.innerHTML = `
+    My Love ${hisName},<br><br>
+
+    From the moment you entered my life, everything became more beautiful.  
+    You are my happiness when I feel low,  
+    my strength when I feel weak,  
+    and my peace in every situation.  
+
+    Loving you feels so natural, so real, so pure.  
+    You are not just my boyfriend…  
+    you are my best friend, my comfort, my forever.  
+
+    Thank you for choosing me as your Valentina.  
+    Thank you for loving me with your whole heart.  
+    I promise to stand beside you, support you, and love you endlessly.  
+
+    No matter what life brings,  
+    I want to walk every path with you.  
+
+    Forever yours,<br>
+    ${yourName} ❤️
+    `;
+
+    popup.classList.add("show");
+    overlay.classList.add("show");
+});
+
+function closePopup() {
+    popup.classList.remove("show");
+    overlay.classList.remove("show");
+}
+
+// Floating Hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
